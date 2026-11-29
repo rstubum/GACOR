@@ -5,14 +5,6 @@ using namespace std;
 
 // ===== ENUM =====
 enum StatusStok { HABIS, MENIPIS, AMAN };
-enum JenisKode  { KODE_ANGKA, KODE_TEKS };
-
-// ===== UNION =====
-// kode barang bisa berupa angka ATAU teks (hanya salah satu)
-union Kode {
-    int  angka;
-    char teks[8];
-};
 
 // ===== STRUCT =====
 struct Barang {
@@ -20,8 +12,6 @@ struct Barang {
     int       harga;
     int       jumlah;     // stok saat ini
     int       terjual;    // total unit terjual (untuk sorting terlaris)
-    JenisKode jenis;
-    Kode      kode;
 };
 
 // ===== DATA GLOBAL =====
