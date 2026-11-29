@@ -72,22 +72,6 @@ void tambahBarang() {
     cin >> b.jumlah;
     b.terjual = 0;
 
-    int pilihJenis;
-    cout << "Jenis kode (1=angka, 2=teks): ";
-    cin >> pilihJenis;
-    if (pilihJenis == 1) {
-        b.jenis = KODE_ANGKA;
-        cout << "Kode (angka): ";
-        cin >> b.kode.angka;
-    } else {
-        b.jenis = KODE_TEKS;
-        string tmp;
-        cout << "Kode (maks 7 huruf): ";
-        cin >> tmp;
-        strncpy(b.kode.teks, tmp.c_str(), 7);
-        b.kode.teks[7] = '\0';
-    }
-
     jumlahBarang++;
     cout << "Barang tersimpan ke database.\n";
 }
@@ -97,10 +81,7 @@ void tampilBarang() {
     for (int i = 0; i < jumlahBarang; i++) {
         cout << i + 1 << ". " << daftar[i].nama
              << " | Rp" << daftar[i].harga
-             << " | Stok: " << daftar[i].jumlah
-             << " | Kode: ";
-        if (daftar[i].jenis == KODE_ANGKA) cout << daftar[i].kode.angka;
-        else                               cout << daftar[i].kode.teks;
+             << " | Stok: " << daftar[i].jumlah ;
         cout << "\n";
     }
 }
