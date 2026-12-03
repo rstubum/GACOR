@@ -3,11 +3,9 @@
 #include <cstring>
 using namespace std;
 
-// ===== ENUM =====
 enum StatusStok { HABIS, MENIPIS, AMAN };
 
 
-// ===== STRUCT =====
 struct Barang {
     string    nama;
     int       harga;
@@ -15,18 +13,16 @@ struct Barang {
     int       terjual;    // total unit terjual (untuk sorting terlaris)
 };
 
-// ===== DATA GLOBAL =====
 const int BATAS_MENIPIS = 3;
 const int MAX_RIWAYAT   = 100;
 
-int riwayat[MAX_RIWAYAT];      // ARRAY statis: riwayat total transaksi
+int riwayat[MAX_RIWAYAT];      
 int jumlahRiwayat = 0;
 
-Barang* daftar = nullptr;      // ARRAY DINAMIS: "database" barang
+Barang* daftar = nullptr;      
 int jumlahBarang = 0;
 int kapasitas    = 2;
 
-// ===== FUNCTION =====
 void perbesarArray() {
     kapasitas *= 2;
     Barang* baru = new Barang[kapasitas];
@@ -137,8 +133,6 @@ void tampilRiwayat() {
     cout << "Total pendapatan: Rp" << jumlahSemua << "\n";
 }
 
-// Sorting barang dari yang paling laris ke yang kurang laris (bubble sort)
-// dilakukan pada salinan agar urutan database asli tidak berubah
 void sortingTerlaris() {
     if (jumlahBarang == 0) {
         cout << "Belum ada barang.\n";
@@ -170,7 +164,6 @@ void sortingTerlaris() {
     delete[] salinan;
 }
 
-// Daftar semua barang yang stoknya habis / menipis (if else + enum)
 void tampilStokMenipis() {
     bool ada = false;
     cout << "\n=== PERINGATAN STOK ===\n";
@@ -190,7 +183,6 @@ void tampilStokMenipis() {
     }
 }
 
-// ===== MAIN =====
 int main() {
     daftar = new Barang[kapasitas];
     int pilihan;
